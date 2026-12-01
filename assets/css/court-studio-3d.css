@@ -1,0 +1,245 @@
+/* ==========================================================================
+   LEGENDARY SPORTS — DEDICATED 3D COURT STUDIO MODAL STYLES
+   Strict 60-30-10 Palette + Apple Translucent Modal + Flexbox/Grid
+   ========================================================================== */
+
+.ls-studio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(8, 18, 12, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out), visibility 220ms;
+}
+
+.ls-studio-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ls-studio-dialog {
+  width: min(100%, 1180px);
+  height: min(92vh, 840px);
+  background: rgba(20, 41, 29, 0.45);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(232, 220, 196, 0.18);
+  border-top-color: rgba(232, 220, 196, 0.32);
+  border-radius: var(--ls-radius-xl);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 260ms var(--ease-out);
+}
+
+.ls-studio-backdrop.is-open .ls-studio-dialog {
+  transform: scale(1);
+}
+
+/* Header */
+.ls-studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  background: rgba(13, 28, 20, 0.86);
+  border-bottom: 1px solid var(--ls-border-subtle);
+  flex-shrink: 0;
+}
+
+.ls-studio-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ls-studio-heading {
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--ls-text-light);
+}
+
+.ls-studio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ls-studio-pill {
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--ls-radius-pill);
+  background: rgba(232, 220, 196, 0.08);
+  border: 1px solid var(--ls-border-subtle);
+  color: var(--ls-secondary);
+  font-family: var(--ls-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ls-studio-pill:hover {
+  background: rgba(232, 220, 196, 0.16);
+  color: var(--ls-text-light);
+}
+
+.ls-studio-pill:active {
+  transform: scale(0.96);
+}
+
+.ls-studio-pill.is-active {
+  background: var(--ls-accent);
+  border-color: var(--ls-accent-hover);
+  color: #FFFFFF;
+  box-shadow: var(--ls-shadow-glow);
+}
+
+.ls-studio-close {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: var(--ls-radius-pill);
+  background: rgba(248, 113, 113, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.38);
+  color: #FCA5A5;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out);
+}
+
+.ls-studio-close:hover {
+  background: rgba(248, 113, 113, 0.28);
+  color: #FFFFFF;
+}
+
+.ls-studio-close:active {
+  transform: scale(0.95);
+}
+
+/* 3D Diorama Stage */
+.ls-studio-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 360px;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ls-studio-canvas-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: grab;
+}
+
+.ls-studio-canvas-mount:active {
+  cursor: grabbing;
+}
+
+.ls-studio-canvas-mount canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.ls-studio-hint {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--ls-radius-pill);
+  background: rgba(13, 28, 20, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ls-border-subtle);
+  color: var(--ls-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Bottom Glass Details Bar */
+.ls-studio-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  background: rgba(13, 28, 20, 0.9);
+  border-top: 1px solid var(--ls-border-subtle);
+  flex-shrink: 0;
+}
+
+.ls-studio-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.ls-studio-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ls-studio-spec__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ls-text-muted);
+}
+
+.ls-studio-spec__val {
+  font-size: 0.98rem;
+  color: var(--ls-text-light);
+}
+
+.ls-studio-spec__val--accent {
+  color: var(--ls-accent-hover);
+  font-size: 1.15rem;
+}
+
+.ls-studio-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .ls-studio-dialog {
+    height: 94vh;
+  }
+  .ls-studio-header {
+    padding: 0.9rem 1rem;
+  }
+  .ls-studio-footer {
+    padding: 0.9rem 1rem;
+  }
+  .ls-studio-actions,
+  .ls-studio-actions .ls-btn {
+    width: 100%;
+  }
+}

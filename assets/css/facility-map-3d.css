@@ -1,0 +1,433 @@
+/* ==========================================================================
+   LEGENDARY SPORTS — INTERACTIVE 2D-TO-3D THREE.JS FACILITY MAP STYLES
+   Strict 60-30-10 Palette + Apple Glassmorphism Side Drawer + HUD Labels
+   ========================================================================== */
+
+.ls-map3d-shell {
+  position: relative;
+  border-radius: var(--ls-radius-xl);
+  background: rgba(31, 61, 43, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 220, 196, 0.14);
+  box-shadow: var(--ls-shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Control Bar */
+.ls-map3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(20, 41, 29, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.14);
+  z-index: 15;
+}
+
+.ls-map3d-toolbar__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ls-map3d-toolbar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ls-map3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--ls-radius-pill);
+  background: rgba(232, 220, 196, 0.08);
+  border: 1px solid var(--ls-border-subtle);
+  color: var(--ls-secondary);
+  font-family: var(--ls-font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.ls-map3d-btn:hover {
+  background: rgba(232, 220, 196, 0.16);
+  color: var(--ls-text-light);
+}
+
+.ls-map3d-btn:active {
+  transform: scale(0.97);
+}
+
+.ls-map3d-btn.is-active {
+  background: var(--ls-accent);
+  border-color: var(--ls-accent-hover);
+  color: #FFFFFF;
+  box-shadow: var(--ls-shadow-glow);
+}
+
+.ls-map3d-btn--mode {
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.4);
+  color: #DDD6FE;
+}
+
+/* Viewport & Canvas Stage */
+.ls-map3d-stage {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  height: clamp(600px, 70vh, 740px);
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ls-map3d-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 620px;
+  height: 100%;
+  background: transparent;
+  cursor: grab;
+  z-index: 2;
+}
+
+.ls-map3d-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.ls-map3d-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Lightweight Hover Tooltip (Hidden by default, appears only on direct court hover) */
+.ls-map3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.ls-map3d-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--ls-radius-md);
+  background: rgba(13, 28, 20, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 92, 246, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(139, 92, 246, 0.25);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: opacity 120ms ease;
+}
+
+.ls-map3d-tooltip.is-visible {
+  opacity: 1;
+}
+
+.ls-map3d-tooltip__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #F5EFE6;
+  line-height: 1.2;
+}
+
+.ls-map3d-tooltip__price {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #A78BFA;
+  line-height: 1.2;
+}
+
+/* Bottom Legend HUD */
+.ls-map3d-hud-legend {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 11;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--ls-radius-pill);
+  background: rgba(13, 28, 20, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--ls-border-subtle);
+  font-size: 0.78rem;
+  color: var(--ls-secondary);
+  pointer-events: none;
+}
+
+.ls-map3d-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ls-map3d-swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* Glassmorphism Side Drawer */
+.ls-map3d-drawer {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: min(92vw, 410px);
+  max-height: calc(100% - 32px);
+  z-index: 50;
+  pointer-events: none;
+  background: rgba(13, 28, 20, 0.94);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(232, 220, 196, 0.28);
+  border-radius: var(--ls-radius-lg);
+  box-shadow: var(--ls-shadow-lg);
+  padding: 1.35rem 1.35rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.65) rgba(232, 220, 196, 0.08);
+  transform: translateX(110%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 280ms var(--ease-drawer),
+    opacity 220ms var(--ease-out),
+    visibility 280ms;
+}
+
+.ls-map3d-drawer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ls-map3d-drawer::-webkit-scrollbar-track {
+  background: rgba(232, 220, 196, 0.06);
+  border-radius: 999px;
+}
+
+.ls-map3d-drawer::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.65);
+  border-radius: 999px;
+}
+
+.ls-map3d-drawer::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.85);
+}
+
+.ls-map3d-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ls-drawer-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--ls-radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #14291D;
+  border: 1px solid rgba(232, 220, 196, 0.16);
+}
+
+.ls-drawer-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.04) saturate(0.92);
+}
+
+.ls-drawer-hero__fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 28, 20, 0.2) 0%, rgba(13, 28, 20, 0.82) 100%);
+  pointer-events: none;
+}
+
+.ls-drawer-hero__badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: var(--ls-accent);
+  color: #FFFFFF;
+}
+
+.ls-drawer-hero__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(13, 28, 20, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.ls-drawer-trainer-thumb {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid rgba(139, 92, 246, 0.65);
+  filter: contrast(1.04) saturate(0.92);
+  flex-shrink: 0;
+}
+
+.ls-map3d-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--ls-border-subtle);
+  flex-shrink: 0;
+}
+
+.ls-map3d-drawer__close {
+  background: rgba(232, 220, 196, 0.1);
+  border: 1px solid var(--ls-border-subtle);
+  color: var(--ls-text-light);
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--ls-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+
+.ls-map3d-drawer__close:hover {
+  background: var(--ls-accent);
+}
+
+.ls-map3d-drawer__close:active {
+  transform: scale(0.95);
+}
+
+.ls-map3d-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.ls-map3d-meta-box {
+  background: rgba(31, 61, 43, 0.42);
+  border: 1px solid var(--ls-border-subtle);
+  border-radius: var(--ls-radius-sm);
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ls-map3d-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+@media (max-width: 640px) {
+  .ls-map3d-toolbar {
+    padding: 1rem;
+  }
+  .ls-map3d-btn {
+    padding: 0.45rem 0.78rem;
+    font-size: 0.78rem;
+  }
+  .ls-map3d-stage,
+  .ls-map3d-canvas-wrap {
+    min-height: 520px;
+    height: 540px;
+  }
+  .ls-map3d-drawer {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: calc(100% - 20px);
+    padding: 1.1rem 1.1rem 1.5rem;
+  }
+  .ls-map3d-hud-legend {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    border-radius: var(--ls-radius-md);
+    font-size: 0.72rem;
+    justify-content: center;
+  }
+}
+
+/* Apple Wallet 3D-Tilt Digital Membership Card */
+.ls-wallet-stage {
+  perspective: 1200px;
+}
+
+.ls-wallet-card {
+  position: relative;
+  border-radius: 1.75rem;
+  padding: clamp(1.75rem, 3.5vw, 2.35rem);
+  background:
+    radial-gradient(circle at var(--tilt-glow-x, 80%) var(--tilt-glow-y, 20%), rgba(139, 92, 246, 0.42) 0%, transparent 55%),
+    linear-gradient(135deg, #1E3F2B 0%, #11261A 52%, #2B194D 100%);
+  border: 1px solid rgba(232, 220, 196, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 32px rgba(139, 92, 246, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+  overflow: hidden;
+}
+
+.ls-wallet-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(232, 220, 196, 0.08) 45%,
+    rgba(139, 92, 246, 0.18) 52%,
+    transparent 75%
+  );
+  pointer-events: none;
+}

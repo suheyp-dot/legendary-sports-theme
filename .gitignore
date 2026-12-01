@@ -1,0 +1,20 @@
+# AI Agent & Planning Artifacts
+.agents/
+TASK_PLAN.md
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor & Local Dev Files
+.vscode/
+.idea/
+*.log
+*.tmp
+node_modules/
